@@ -1,0 +1,1 @@
+"""Database package for lectures storage and retrieval."""
