@@ -46,6 +46,9 @@
 │   ├── anki_6535d0.apkg\
 │   ├── code\
 │   │   └── test_llm.ipynb\
+│   ├── images\
+│   │   ├── photo_2025-12-20_10-54-59.jpg\
+│   │   └── photo_2025-12-20_10-55-04\
 │   └── lectures_index.json\
 ├── config.py\
 ├── database\
@@ -81,4 +84,5 @@
 
 
 Пример созданной колоды:
-
+![alt text](artifacts\images\photo_2025-12-20_10-54-59.jpg)
+![alt text](artifacts\images\photo_2025-12-20_10-55-04.jpg)
