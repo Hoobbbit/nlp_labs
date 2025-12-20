@@ -17,50 +17,68 @@
 3. Теперь в корневом каталоге в файле `lab_2_final.ipynb` прогоняем первую ячейку, для загрузки чанков в базу, а затем вторую, для работы с MAS.
 
 Структура репозитория:
-.
-├── README
-│   ├── ARCHITECTURE.md
-│   └── THOUGHTS_ABOUT_SYSTEM.md
-├── README.md
-├── agents
-│   ├── _init_.py
-│   ├── generator.py
-│   ├── multiagent_graph.py
-│   ├── reviewer.py
-│   └── topic_analyzer.py
-├── artifacts
-│   ├── anki_6535d0.apkg
-│   ├── code
-│   │   └── test_llm.ipynb
-│   └── lectures_index.json
-├── config.py
-├── database
-│   ├── _init_.py
-│   └── qdrant.py
-├── lab_2.ipynb
-├── lab_2_final.ipynb
-├── lectures
-│   ├── CV-2025a 1 Введение в компьютерное зрение.pdf
-│   ├── CV-2025a 2 CNNs.pdf
-│   ├── CV-2025a 3 Трансформеры.pdf
-│   ├── CV-2025a 4 Задачи распознавания.pdf
-│   ├── MAS_pres.pptx
-│   ├── Serving.pptx
-│   ├── Лекция 6.1 Автоматическое машинное обучение для моделирования временных рядов.pdf
-│   ├── Лекция 6.2 Автоматический анализ временных рядов.pdf
-│   ├── Лекция 8. Автоматический поиск архитектур нейронных сетей.pdf
-│   ├── Лекция 9. Генерация наборов данных.pdf
-│   └── Фунд модели в ICL.pdf
-├── notebooks
-│   └── lab_1.ipynb
-├── prompts
-│   ├── generator_prompt.md
-│   ├── topic_analyzer_prompt.md
-│   └── validation_prompt.md
-├── pyproject.toml
-├── state.py
-├── tools
-│   ├── _init_.py
-│   ├── anki_deck.py
-│   └── tools_search.py
-└── uv.lock
+.\
+├── agents/           __# Узлы/агенты LangGraph: analyzer, generator, reviewer, graph__\
+├── tools/            __# Tool calling (Qdrant search, упаковка Anki)__\
+├── database/         __# Индексация/загрузка лекций в Qdrant__\
+├── prompts/          __# System prompts для каждого агента__\
+├── artifacts/        __# Артефакты сборки (apkg, индекс лекций, тесты)__\
+├── notebooks/        __# Лабораторные ноутбуки (lab_1 и т.п.)__\
+├── lectures/         __# Исходные лекции (pdf/pptx)__\
+├── state.py          __# Общие модели состояния (Pydantic/TypedDict)__\
+├── config.py         __# Конфиг + инициализация клиентов/LLM__\
+├── pyproject.toml    __# Зависимости/проект__\
+└── README.md
+
+Полная структура репозитория:
+.\
+├── README\
+│   ├── ARCHITECTURE.md\
+│   └── THOUGHTS_ABOUT_SYSTEM.md\
+├── README.md\
+├── agents\
+│   ├── _init_.py\
+│   ├── generator.py\
+│   ├── multiagent_graph.py\
+│   ├── reviewer.py\
+│   └── topic_analyzer.py\
+├── artifacts\
+│   ├── anki_6535d0.apkg\
+│   ├── code\
+│   │   └── test_llm.ipynb\
+│   └── lectures_index.json\
+├── config.py\
+├── database\
+│   ├── _init_.py\
+│   └── qdrant.py\
+├── lab_2.ipynb\
+├── lab_2_final.ipynb\
+├── lectures\
+│   ├── CV-2025a 1 Введение в компьютерное зрение.pdf\
+│   ├── CV-2025a 2 CNNs.pdf\
+│   ├── CV-2025a 3 Трансформеры.pdf\
+│   ├── CV-2025a 4 Задачи распознавания.pdf\
+│   ├── MAS_pres.pptx\
+│   ├── Serving.pptx\
+│   ├── Лекция 6.1 Автоматическое машинное обучение для моделирования временных рядов.pdf\
+│   ├── Лекция 6.2 Автоматический анализ временных рядов.pdf\
+│   ├── Лекция 8. Автоматический поиск архитектур нейронных сетей.pdf\
+│   ├── Лекция 9. Генерация наборов данных.pdf\
+│   └── Фунд модели в ICL.pdf\
+├── notebooks\
+│   └── lab_1.ipynb\
+├── prompts\
+│   ├── generator_prompt.md\
+│   ├── topic_analyzer_prompt.md\
+│   └── validation_prompt.md\
+├── pyproject.toml\
+├── state.py\
+├── tools\
+│   ├── _init_.py\
+│   ├── anki_deck.py\
+│   └── tools_search.py\
+└── uv.lock\
+
+
+Пример созданной колоды:
+
