@@ -11,7 +11,6 @@ def load_analyzer_prompt() -> str:
         return f.read()
 
 def topic_analyzer_node(state: PrepState):
-    print(f"Топик поиска...:")
     
     system_text = load_analyzer_prompt()
     

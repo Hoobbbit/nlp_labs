@@ -7,7 +7,7 @@ from agents.topic_analyzer import topic_analyzer_node
 from langgraph.checkpoint.memory import MemorySaver
 
 def anki_packer_node(state: PrepState):
-    print("Packing deck...")
+    print("Сборка колоды...")
     saved_path = create_apkg(state['generated_cards'], topic_name=state['query'])
     return {"final_filepath": saved_path}
 

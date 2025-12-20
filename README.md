@@ -1,13 +1,66 @@
-Loading model intfloat/e5-small...
-Creating collection course_materials...
-Scanning folder: ./lectures
-Processing PDF: CV-2025a 1 Введение в компьютерное зрение.pdf
-Processing PDF: CV-2025a 2 CNNs.pdf
-Processing PDF: CV-2025a 3 Трансформеры.pdf
-Processing PDF: CV-2025a 4 Задачи распознавания.pdf
-Processing PPTX: MAS_pres.pptx
-Processing PPTX: Serving.pptx
-Total chunks created: 437
-Embedding and uploading to Qdrant...
-All documents indexed.
-lecture list in ./artifacts/lectures_index.json
+## Идея
+Мультиагентная RAG система для создания колод с карточками вопрос-ответ в формате .apkg для приложении Anki Droid.
+- __Цель системы:__ Подготовить студента к экзамену по предмету основываясь на конспектах лекций.
+### Принцип работы
+1. В папку `lectures` необходимо загрузить файлы, по которым мы будем давать подсказки нашей LLM, конспекты лекций в формате .pdf или .pptx
+2. Запустить контейнер векторной базы данных `Qdrant` локально через докер или любым другим удобным способом
+3. Запустить функцию наполнение векторной БД чанками
+4. Запустить скрипт работы MAS и ввести запрос с проблемной темой для подготовки 
+5. После генерации карточек происходит их валидация, как только агент решит, что карточки хороши, он выведет их на экран и попросит пользователя сказать нужны ли дополнения или исправления или нет, если нет, то будет сгенерирован файл колоды в папке `artifacts`, если пользователь ответит да, то основываясь на обратьной связи пользователя будут исправлены сгенерированые карточки. После этого, когда агента валидации снова всё устроит, пользователю будет необходимо снова решить принять карточки или исправить.
+6. После генерации колоды, можно в чате попросить создать на другую тему. Итак будет происодить пока пользователь не напишет "выход" или "exit"
+### Запуск
+1. Для начала развернем с помощью докера `qdrant`, для этого вводим команду:
+ - ```docker run -p 6333:6333 qdrant/qdrant```
+2. Далее после установки всех необходимых библиотек:
+-  ```pip install --upgrade pip && pip install uv```
+- ```uv sync```
+3. Теперь в корневом каталоге в файле `lab_2_final.ipynb` прогоняем первую ячейку, для загрузки чанков в базу, а затем вторую, для работы с MAS.
+
+Структура репозитория:
+.
+├── README
+│   ├── ARCHITECTURE.md
+│   └── THOUGHTS_ABOUT_SYSTEM.md
+├── README.md
+├── agents
+│   ├── _init_.py
+│   ├── generator.py
+│   ├── multiagent_graph.py
+│   ├── reviewer.py
+│   └── topic_analyzer.py
+├── artifacts
+│   ├── anki_6535d0.apkg
+│   ├── code
+│   │   └── test_llm.ipynb
+│   └── lectures_index.json
+├── config.py
+├── database
+│   ├── _init_.py
+│   └── qdrant.py
+├── lab_2.ipynb
+├── lab_2_final.ipynb
+├── lectures
+│   ├── CV-2025a 1 Введение в компьютерное зрение.pdf
+│   ├── CV-2025a 2 CNNs.pdf
+│   ├── CV-2025a 3 Трансформеры.pdf
+│   ├── CV-2025a 4 Задачи распознавания.pdf
+│   ├── MAS_pres.pptx
+│   ├── Serving.pptx
+│   ├── Лекция 6.1 Автоматическое машинное обучение для моделирования временных рядов.pdf
+│   ├── Лекция 6.2 Автоматический анализ временных рядов.pdf
+│   ├── Лекция 8. Автоматический поиск архитектур нейронных сетей.pdf
+│   ├── Лекция 9. Генерация наборов данных.pdf
+│   └── Фунд модели в ICL.pdf
+├── notebooks
+│   └── lab_1.ipynb
+├── prompts
+│   ├── generator_prompt.md
+│   ├── topic_analyzer_prompt.md
+│   └── validation_prompt.md
+├── pyproject.toml
+├── state.py
+├── tools
+│   ├── _init_.py
+│   ├── anki_deck.py
+│   └── tools_search.py
+└── uv.lock
