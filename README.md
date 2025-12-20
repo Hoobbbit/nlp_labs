@@ -84,5 +84,5 @@
 
 
 Пример созданной колоды:
-![alt text](artifacts\images\photo_2025-12-20_10-54-59.jpg)
-![alt text](artifacts\images\photo_2025-12-20_10-55-04.jpg)
+![alt text](artifacts/images/photo_2025-12-20_10-54-59.jpg)
+![alt text](artifacts/images/photo_2025-12-20_10-55-04.jpg)
