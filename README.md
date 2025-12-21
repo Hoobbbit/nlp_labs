@@ -34,6 +34,7 @@
 .\
 ├── README\
 │   ├── ARCHITECTURE.md\
+│   ├── REFLECTION.md\
 │   └── THOUGHTS_ABOUT_SYSTEM.md\
 ├── README.md\
 ├── agents\
@@ -54,7 +55,6 @@
 ├── database\
 │   ├── _init_.py\
 │   └── qdrant.py\
-├── lab_2.ipynb\
 ├── lab_2_final.ipynb\
 ├── lectures\
 │   ├── CV-2025a 1 Введение в компьютерное зрение.pdf\

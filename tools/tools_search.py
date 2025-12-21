@@ -14,6 +14,7 @@ def get_lecture_list():
     Возвращает список доступных лекций.
     Используй это первым шагом, чтобы понять, какие темы есть в базе.
     """
+    print("[Tool] get_lecture_list called")
     index_path = "lectures_index.json"
     if not os.path.exists(index_path):
         return "Index file not found. Database might be empty."
@@ -43,11 +44,12 @@ def search_course_materials(query: str):
         hits = qdrant_client.query_points(
             collection_name=col_name,
             query=vector,
-            limit=5  
+            limit=10  
         ).points
         
         if not hits:
-            return "No relevant text found in the database."
+            print("[Tool] No hits found in Qdrant")
+            return "Не найдено подходящего текста в БД."
         
         results = []
         for hit in hits:
@@ -62,6 +64,6 @@ def search_course_materials(query: str):
         return "\n\n".join(results)
         
     except Exception as e:
-        return f"Error searching database: {str(e)}"
+        return f"Ошибка при поиске в БД: {str(e)}"
 
 all_tools = [get_lecture_list, search_course_materials]

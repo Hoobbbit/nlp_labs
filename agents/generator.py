@@ -9,7 +9,7 @@ def load_generator_prompt() -> str:
         return f.read()
 
 def generator_node(state: PrepState):
-    print("Шенерируем карты в колоду...")
+    print("Генерируем карты в колоду...")
     context = state['documents_context']
     feedback = state.get('feedback', "")
 
